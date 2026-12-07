@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="John Locke's Second Treatise of Government, side by side with a modern English rendering by Barth Bikoi. In progress, section by section.">
+  <title>Locke's Second Treatise of Government, Side by Side in Modern English — Barth Bikoi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #f5f1eb; color: #2c2a26; min-height: 100vh; font-family: 'EB Garamond', 'Georgia', serif; padding: 2rem 1.5rem; }
+    .container { max-width: 980px; width: 100%; margin: 0 auto; }
+    .narrow { max-width: 680px; margin: 0 auto; }
+    .site-name { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 1.1rem; font-weight: 400; color: #4a4640; letter-spacing: 0.08em; margin-bottom: 3rem; text-transform: lowercase; }
+    .site-name a { color: inherit; text-decoration: none; }
+    .site-name a:hover { color: #2c2a26; }
+
+    .front { text-align: center; margin-bottom: 3rem; }
+    .work-title { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 2.3rem; font-weight: 400; color: #2c2a26; line-height: 1.3; }
+    .work-author { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 1.25rem; color: #4a4640; margin-top: 0.5rem; }
+    .rule { width: 48px; border-top: 1px solid #b5ad9e; margin: 1.5rem auto; }
+    .work-sub { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 1.1rem; font-style: italic; color: #6b655b; }
+    .work-by { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 1.1rem; color: #2c2a26; margin-top: 0.2rem; }
+    .in-progress { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 1rem; color: #a59e93; font-style: italic; margin-top: 1.2rem; }
+
+    .contents { list-style: none; margin-bottom: 4rem; }
+    .contents li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid #d5cec3; font-size: 1.1rem; color: #a59e93; }
+    .contents li:first-child { border-top: 1px solid #d5cec3; }
+    .contents a { color: inherit; text-decoration: none; }
+    .contents li.open { color: #2c2a26; }
+    .contents li.open a:hover { color: #5c574e; }
+    .contents .range { font-size: 0.85rem; color: #a59e93; margin-left: 0.4rem; white-space: nowrap; }
+    .contents .count { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 0.9rem; font-style: italic; color: #a59e93; white-space: nowrap; }
+    .contents li.open .count { color: #6b655b; }
+
+    .chapter-title { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 1.5rem; font-weight: 400; color: #2c2a26; text-align: center; margin: 3rem 0 0.4rem; }
+    .chapter-range { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 0.95rem; font-style: italic; color: #a59e93; text-align: center; margin-bottom: 2rem; }
+
+    .col-heads { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 0.95rem; font-style: italic; color: #a59e93; border-bottom: 1px solid #d5cec3; padding-bottom: 0.5rem; }
+    .col-heads span:first-child { padding-right: 1.75rem; }
+    .col-heads span:last-child { padding-left: 1.75rem; }
+
+    .sec { padding: 1.75rem 0; border-bottom: 1px solid #d5cec3; scroll-margin-top: 1rem; }
+    .pair { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    .orig, .mine { font-size: 1.1rem; line-height: 1.8; color: #3a3732; }
+    .orig { padding-right: 1.75rem; border-right: 1px solid #c9c1b4; }
+    .mine { padding-left: 1.75rem; }
+    .secnum { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 0.95rem; color: #8a8377; margin-right: 0.35rem; }
+    .secnum a { color: inherit; text-decoration: none; }
+    .footnote-ref { font-size: 0.75em; vertical-align: super; line-height: 0; color: #8a8377; text-decoration: none; margin-left: 0.05rem; }
+    .footnote-ref:hover { color: #4a4640; }
+    .notes { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dotted #c9c1b4; }
+    .notes p { font-size: 0.95rem; color: #6b655b; line-height: 1.65; margin-bottom: 0.55rem; }
+    .notes p:last-child { margin-bottom: 0; }
+    .footnote-num { font-size: 0.8em; vertical-align: super; color: #8a8377; margin-right: 0.3rem; }
+
+    .source-note { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 0.95rem; font-style: italic; color: #a59e93; margin-top: 3rem; text-align: center; line-height: 1.6; }
+
+    @media (max-width: 720px) {
+      body { padding: 1.5rem 0.75rem; }
+      .work-title { font-size: 1.8rem; }
+      .contents li { font-size: 1rem; }
+      .orig, .mine { font-size: 0.92rem; line-height: 1.6; }
+      .orig { padding-right: 0.7rem; }
+      .mine { padding-left: 0.7rem; }
+      .col-heads span:first-child { padding-right: 0.7rem; }
+      .col-heads span:last-child { padding-left: 0.7rem; }
+      .secnum { font-size: 0.85rem; }
+      .notes p { font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="site-name"><a href="/">barth bikoi</a></p>
+
+    <div class="front">
+      <h1 class="work-title">The Second Treatise of Government</h1>
+      <p class="work-author">John Locke, 1690</p>
+      <div class="rule"></div>
+      <p class="work-sub">side by side with a modern English rendering</p>
+      <p class="work-by">by Barth Bikoi</p>
+      <p class="in-progress">...in progress,</p>
+    </div>
+
+    <ul class="contents narrow">
+      <li data-ch="0" data-unit="paragraphs"><span><a href="#ch0">The Preface</a></span><span class="count"></span></li>
+      <li data-ch="1" data-total="3"><span><a href="#ch1">I. The Introduction</a><span class="range">&sect;1&ndash;3</span></span><span class="count"></span></li>
+      <li data-ch="2" data-total="12"><span><a href="#ch2">II. Of the State of Nature</a><span class="range">&sect;4&ndash;15</span></span><span class="count"></span></li>
+      <li data-ch="3" data-total="6"><span><a href="#ch3">III. Of the State of War</a><span class="range">&sect;16&ndash;21</span></span><span class="count"></span></li>
+      <li data-ch="4" data-total="3"><span><a href="#ch4">IV. Of Slavery</a><span class="range">&sect;22&ndash;24</span></span><span class="count"></span></li>
+      <li data-ch="5" data-total="27"><span><a href="#ch5">V. Of Property</a><span class="range">&sect;25&ndash;51</span></span><span class="count"></span></li>
+      <li data-ch="6" data-total="25"><span><a href="#ch6">VI. Of Paternal Power</a><span class="range">&sect;52&ndash;76</span></span><span class="count"></span></li>
+      <li data-ch="7" data-total="18"><span><a href="#ch7">VII. Of Political or Civil Society</a><span class="range">&sect;77&ndash;94</span></span><span class="count"></span></li>
+      <li data-ch="8" data-total="28"><span><a href="#ch8">VIII. Of the Beginning of Political Societies</a><span class="range">&sect;95&ndash;122</span></span><span class="count"></span></li>
+      <li data-ch="9" data-total="9"><span><a href="#ch9">IX. Of the Ends of Political Society and Government</a><span class="range">&sect;123&ndash;131</span></span><span class="count"></span></li>
+      <li data-ch="10" data-total="2"><span><a href="#ch10">X. Of the Forms of a Commonwealth</a><span class="range">&sect;132&ndash;133</span></span><span class="count"></span></li>
+      <li data-ch="11" data-total="9"><span><a href="#ch11">XI. Of the Extent of the Legislative Power</a><span class="range">&sect;134&ndash;142</span></span><span class="count"></span></li>
+      <li data-ch="12" data-total="6"><span><a href="#ch12">XII. Of the Legislative, Executive, and Federative Power of the Commonwealth</a><span class="range">&sect;143&ndash;148</span></span><span class="count"></span></li>
+      <li data-ch="13" data-total="10"><span><a href="#ch13">XIII. Of the Subordination of the Powers of the Commonwealth</a><span class="range">&sect;149&ndash;158</span></span><span class="count"></span></li>
+      <li data-ch="14" data-total="10"><span><a href="#ch14">XIV. Of Prerogative</a><span class="range">&sect;159&ndash;168</span></span><span class="count"></span></li>
+      <li data-ch="15" data-total="6"><span><a href="#ch15">XV. Of Paternal, Political, and Despotical Power, Considered Together</a><span class="range">&sect;169&ndash;174</span></span><span class="count"></span></li>
+      <li data-ch="16" data-total="22"><span><a href="#ch16">XVI. Of Conquest</a><span class="range">&sect;175&ndash;196</span></span><span class="count"></span></li>
+      <li data-ch="17" data-total="2"><span><a href="#ch17">XVII. Of Usurpation</a><span class="range">&sect;197&ndash;198</span></span><span class="count"></span></li>
+      <li data-ch="18" data-total="12"><span><a href="#ch18">XVIII. Of Tyranny</a><span class="range">&sect;199&ndash;210</span></span><span class="count"></span></li>
+      <li data-ch="19" data-total="33"><span><a href="#ch19">XIX. Of the Dissolution of Government</a><span class="range">&sect;211&ndash;243</span></span><span class="count"></span></li>
+    </ul>
+
+    <!-- ============================================================
+         THE PREFACE goes here, above Chapter XIX, when it is translated:
+         a heading with id="ch0", then one <section class="sec" data-ch="0">
+         per paragraph.
+         ============================================================ -->
+
+    <!-- ============================================================
+         CHAPTER XIX
+         To add a section: copy one whole <section class="sec"> block,
+         paste it in section-number order, and change the numbers.
+         The counts in the chapter list update by themselves.
+         ============================================================ -->
+    <h2 class="chapter-title" id="ch19">Chapter XIX. Of the Dissolution of Government</h2>
+    <p class="chapter-range">&sect;211&ndash;243</p>
+
+    <div class="col-heads"><span>Locke</span><span>Modern English</span></div>
+
+    <section class="sec" data-ch="19" id="s243">
+      <div class="pair">
+        <div class="orig">
+          <span class="secnum"><a href="#s243">&sect;243</a></span>
+          To conclude, The power that every individual gave the society, when he entered into it, can never revert to the individuals again, as long as the society lasts, but will always remain in the community; because without this there can be no community, no commonwealth, which is contrary to the original agreement: so also when the society hath placed the legislative in any assembly of men, to continue in them and their successors, with direction and authority for providing such successors, the legislative can never revert to the people whilst that government lasts; because having provided a legislative with power to continue for ever, they have given up their political power to the legislative, and cannot resume it. But if they have set limits to the duration of their legislative, and made this supreme power in any person, or assembly, only temporary; or else, when by the miscarriages of those in authority, it is forfeited; upon the forfeiture, or at the determination of the time set, it reverts to the society, and the people have a right to act as supreme, and continue the legislative in themselves; or erect a new form, or under the old form place it in new hands, as they think good.
+        </div>
+        <div class="mine">
+          <span class="secnum">&sect;243</span>
+          The power that every individual gave to the community remains in the community as long as the community continues to exist, and can never return to the individuals; if it wasn&rsquo;t so there would be no community, and that would defeat the purpose of the original agreement.<a href="#fn243-1" class="footnote-ref">1</a> Likewise, the people can never take back legislative power as long as that government lasts,<a href="#fn243-2" class="footnote-ref">2</a> once they have chosen a legislative, transferred power to it and decided the rules by which it will choose successors. Because once they have set up a legislative with power to continue forever, they have given it their political power and cannot take it back. But if the people made this supreme power<a href="#fn243-3" class="footnote-ref">3</a> temporary when they gave it, regardless of whether it is a person or an assembly, then the power reverts to society once the time expires. Legislative power also reverts to society if it is forfeited through the misconduct<a href="#fn243-4" class="footnote-ref">4</a> of those in authority.<a href="#fn243-5" class="footnote-ref">5</a> When the power reverts to the people, they have the right to act as the supreme authority: continuing the legislative power themselves, or creating a new form, or keeping the old form but transferring it to new people, as they see fit.
+        </div>
+      </div>
+      <div class="notes">
+        <p id="fn243-1"><span class="footnote-num">1</span>I interpret the original agreement as people leaving the state of nature and forming a government to preserve their property.</p>
+        <p id="fn243-2"><span class="footnote-num">2</span>&ldquo;Lasts&rdquo; means has not been dissolved. Dissolution of government is the subject of this chapter; see &sect;211&ndash;222.</p>
+        <p id="fn243-3"><span class="footnote-num">3</span>&ldquo;Supreme&rdquo; is Locke&rsquo;s technical term for the legislative power; see Chapter XIII.</p>
+        <p id="fn243-4"><span class="footnote-num">4</span>Locke&rsquo;s word is &ldquo;miscarriages,&rdquo; which covers failure and neglect as well as abuse of power.</p>
+        <p id="fn243-5"><span class="footnote-num">5</span>Broader than the legislative: it includes the executive. See &sect;214&ndash;219 and &sect;221&ndash;222.</p>
+      </div>
+    </section>
+
+    <p class="source-note">Locke&rsquo;s text is the public-domain text as given by Project Gutenberg.<br>Sections are added as they are translated.</p>
+  </div>
+
+  <script>
+    document.querySelectorAll('.contents li').forEach(function (li) {
+      var done = document.querySelectorAll('section.sec[data-ch="' + li.dataset.ch + '"]').length;
+      var link = li.querySelector('a');
+      li.querySelector('.count').textContent = li.dataset.total ? done + ' of ' + li.dataset.total : (done > 0 ? done + ' ' + li.dataset.unit : 'to come');
+      if (done > 0) { li.classList.add('open'); }
+      else { link.removeAttribute('href'); }
+    });
+  </script>
+</body>
+</html>
