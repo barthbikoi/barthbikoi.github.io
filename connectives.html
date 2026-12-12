@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tricky Logical Connectives — by Barth Bikoi">
+  <title>Tricky Logical Connectives — Barth Bikoi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #f5f1eb; color: #2c2a26; min-height: 100vh; font-family: 'EB Garamond', 'Georgia', serif; padding: 2rem 1.5rem; }
+    .container { max-width: 680px; width: 100%; margin: 0 auto; }
+    .site-name { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 1.1rem; font-weight: 400; color: #4a4640; letter-spacing: 0.08em; margin-bottom: 3rem; text-transform: lowercase; }
+    .site-name a { color: inherit; text-decoration: none; }
+    .site-name a:hover { color: #2c2a26; }
+    .essay-title { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 2rem; font-weight: 400; color: #2c2a26; line-height: 1.4; margin-bottom: 2.5rem; }
+    .essay-body { font-size: 1.15rem; line-height: 1.9; color: #3a3732; }
+    .essay-body p { margin-bottom: 1.5rem; }
+    .section-heading { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 1.4rem; font-weight: 500; color: #2c2a26; margin-top: 2.5rem; margin-bottom: 1rem; }
+    .in-progress { font-family: 'Cormorant Garamond', 'Georgia', serif; font-size: 0.95rem; color: #a59e93; font-style: italic; margin-top: 2rem; }
+    .footnote-ref { font-size: 0.7em; vertical-align: super; line-height: 0; color: #8a8377; text-decoration: none; margin-left: 1px; }
+    .footnote-ref:hover, .footnote-num:hover { color: #2c2a26; }
+    .footnotes { margin-top: 3rem; border-top: 1px solid #d5cec3; padding-top: 1.5rem; }
+    .footnotes p { font-size: 0.95rem; color: #6b655b; line-height: 1.7; margin-bottom: 0.9rem; }
+    .footnote-num { font-size: 0.8em; vertical-align: super; line-height: 0; color: #8a8377; text-decoration: none; margin-right: 0.2rem; }
+    .truth { border-collapse: collapse; margin: 0.5rem auto 2rem; font-size: 1.05rem; line-height: 1.5; }
+    .truth th, .truth td { padding: 0.45rem 0.9rem; text-align: center; border-bottom: 1px solid #d5cec3; }
+    .truth th { font-weight: 500; color: #2c2a26; border-bottom: 1px solid #8a8377; }
+    .truth th:nth-child(n+6), .truth td:nth-child(n+6) { border-left: 1px solid #d5cec3; }
+    .truth .rownum { color: #a59e93; font-size: 0.85rem; padding-right: 0.4rem; border-bottom-color: transparent; }
+    .table-wrap { overflow-x: auto; }
+    .diagram { margin: 0.5rem 0 2rem; }
+    .diagram svg { display: block; width: 100%; height: auto; }
+    .truth.cases { font-size: 0.98rem; }
+    .truth.cases th { font-weight: 400; font-style: italic; color: #5c574e; vertical-align: bottom; max-width: 11rem; }
+    .truth.cases th:nth-child(n), .truth.cases td:nth-child(n) { border-left: none; }
+    .truth.cases td:last-child, .truth.cases th:last-child { text-align: left; border-left: 1px solid #d5cec3; }
+    .table-note { font-size: 0.95rem; color: #8a8377; font-style: italic; text-align: center; margin-top: -1.2rem; }
+    @media (max-width: 500px) { body { padding: 1.5rem 1rem; } .essay-title { font-size: 1.6rem; } .essay-body { font-size: 1.05rem; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="site-name"><a href="/">barth bikoi</a></p>
+    <h1 class="essay-title">Tricky Logical Connectives</h1>
+    <div class="essay-body">
+      <p>Logical connectives are used to create statements using other statements. Some examples include: <em>and</em>, <em>if &hellip; then</em>.</p>
+      <p>Consider the following statement: the ball is invisible, and the statement: the cat is an alien. Denote the first statement by <em>P</em> and the second statement by <em>Q</em>. We can connect both statements as follows: If <em>P</em> then <em>Q</em>.<a href="#fn1" id="ref1" class="footnote-ref">1</a> That is, if the ball is invisible then the cat is an alien.</p>
+      <p>The problem is that some of these logical connectives are interpreted in a certain way in everyday language, but mean something else in formal logic. The following are some examples.</p>
+      <h2 class="section-heading" id="unless">1) Unless</h2>
+      <p>Denote the statement &ldquo;my mom comes home at night&rdquo; as <em>P</em> and &ldquo;I cook&rdquo; as <em>Q</em>, and consider the statement &ldquo;my mom comes home at night unless I cook&rdquo;, which we write as <em>P</em> unless <em>Q</em>.</p>
+      <p>In everyday language this statement is understood to mean &ldquo;if I cook, my mom does not come home at night&rdquo;.</p>
+      <p>But in fact, in formal logic the statement is: &ldquo;if I do not cook, my mom comes home at night&rdquo;.</p>
+      <p>Formally, the former statement is if <em>Q</em> then not <em>P</em> and the latter statement is if not <em>Q</em> then <em>P</em>.</p>
+      <p>The two statements are not equivalent, and guarantee different things.</p>
+      <p>To show this, let&rsquo;s use the following truth table:</p>
+      <div class="table-wrap"><table class="truth">
+        <thead>
+          <tr><th class="rownum"></th><th><em>P</em></th><th><em>Q</em></th><th>not <em>P</em></th><th>not <em>Q</em></th><th>if <em>Q</em> then not <em>P</em></th><th>if not <em>Q</em> then <em>P</em></th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rownum">1</td><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+          <tr><td class="rownum">2</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+          <tr><td class="rownum">3</td><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+          <tr><td class="rownum">4</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+        </tbody>
+      </table></div>
+      <p>So they are not equivalent, because they do not have the same truth table.</p>
+      <p>If <em>Q</em> then not <em>P</em> is a promise of what follows when I cook. If not <em>Q</em> then <em>P</em> is a promise of what follows when I do not cook.</p>
+      <p>The first diagram shows what the statement gives; the second shows that it says nothing about <em>P</em> inside <em>Q</em>.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 640 340" role="img" aria-label="Two diagrams of P unless Q: outside Q, P holds; inside Q, nothing is said about P" xmlns="http://www.w3.org/2000/svg" font-family="'EB Garamond', Georgia, serif" fill="#2c2a26">
+    <defs>
+      <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="9" height="9" fill="#f5f1eb"/>
+        <line x1="0" y1="0" x2="0" y2="9" stroke="#a59e93" stroke-width="1.6"/>
+      </pattern>
+    </defs>
+    <rect x="30" y="30" width="260" height="260" fill="url(#hatch)" stroke="#4a4640" stroke-width="1.5"/>
+    <rect x="52" y="48" width="34" height="34" rx="3" fill="#f5f1eb"/>
+    <text x="69" y="73" text-anchor="middle" font-size="24" font-style="italic">P</text>
+    <circle cx="202" cy="202" r="64" fill="#f5f1eb" stroke="#4a4640" stroke-width="1.5"/>
+    <text x="202" y="211" text-anchor="middle" font-size="26" font-style="italic">Q</text>
+    <text x="160" y="322" text-anchor="middle" font-size="19" fill="#5c574e">if not <tspan font-style="italic">Q</tspan> then <tspan font-style="italic">P</tspan></text>
+    <rect x="350" y="30" width="260" height="260" fill="url(#hatch)" stroke="#4a4640" stroke-width="1.5"/>
+    <rect x="372" y="48" width="34" height="34" rx="3" fill="#f5f1eb"/>
+    <text x="389" y="73" text-anchor="middle" font-size="24" font-style="italic">P</text>
+    <circle cx="522" cy="202" r="64" fill="#f5f1eb" stroke="#4a4640" stroke-width="1.5"/>
+    <text x="522" y="172" text-anchor="middle" font-size="18" font-style="italic" fill="#8a8377">Q</text>
+    <text x="522" y="218" text-anchor="middle" font-size="34"><tspan font-style="italic">P</tspan> ?</text>
+    <text x="480" y="322" text-anchor="middle" font-size="19" fill="#5c574e">inside <tspan font-style="italic">Q</tspan>, nothing is said about <tspan font-style="italic">P</tspan></text>
+  </svg>
+      </figure>
+      <p>Therefore, in everyday language we hear a promise about what follows when I cook, while the statement only promises what follows when I do not cook.</p>
+      <p>So why does the error persist? Why does an everyday speaker not take the statement to mean what it says literally?</p>
+      <p>Rows 2 and 3 of the truth table offer some insight into this.</p>
+      <p>Maybe I do not hold rows 1 and 4 in mind because <em>P</em> and <em>Q</em> have the same truth value there (T T and F F), whereas the &ldquo;unless&rdquo; hints that one is the opposite of the other. The brain seems to take it that it is enough for there to be a negation, and then concludes that the two statements mean the same thing as long as that holds. That is my working hypothesis. Why that happens, I have no idea.<a href="#fn2" id="ref2" class="footnote-ref">2</a></p>
+      <p>Earlier in this section I said that in everyday language the statement is understood to mean &ldquo;if I cook, my mom does not come home at night&rdquo;, but in the previous paragraph I said that the brain concludes that the two statements mean the same thing. These two cases point to two different problems of interpretation. The former means I thought the sentence was saying something else, but the latter means I thought both statements meant the same thing, and I am just using a different phrasing when I understand &ldquo;if I do not cook, my mom comes home at night&rdquo; to mean &ldquo;if I cook, my mom does not come home at night&rdquo;. Row 1 in the table below is the person who took the formal meaning and did not make either of the two mistakes. Row 2 of the table below helps me understand the first case while row 3 helps me understand the second case:</p>
+      <div class="table-wrap"><table class="truth cases">
+        <thead>
+          <tr><th class="rownum"></th><th>I do not cook, and my mom does not come home at night</th><th>I cook, and my mom comes home at night</th><th>what the listener took the statement to mean</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rownum">1</td><td>broken</td><td>not broken</td><td>&ldquo;if I do not cook, my mom comes home at night&rdquo;</td></tr>
+          <tr><td class="rownum">2</td><td>not broken</td><td>broken</td><td>&ldquo;if I cook, my mom does not come home at night&rdquo;</td></tr>
+          <tr><td class="rownum">3</td><td>broken</td><td>broken</td><td>both, as if they were the same statement</td></tr>
+        </tbody>
+      </table></div>
+      <p class="table-note">I say broken promise to mean a conditional statement is false.</p>
+      <p>I started out thinking it was the first case, but I suspect it is mostly the second that happens in the mind. I may need to verify whether my suspicion is at least plausible by surveying how a few people understand an &ldquo;unless&rdquo; statement I give them.</p>
+    </div>
+    <p class="in-progress">in progress</p>
+    <div class="footnotes">
+      <p id="fn1"><a href="#ref1" class="footnote-num">1</a> A statement is a single claim that is either true or false. An argument is a set of statements in which some of the statements, the premises, are offered as reasons for another, the conclusion. &ldquo;If <em>P</em> then <em>Q</em>&rdquo; is a statement and not an argument: it asserts neither <em>P</em> nor <em>Q</em>, only that <em>Q</em> holds whenever <em>P</em> does. The more likely question regarding a statement is &ldquo;Is this equivalent to what that statement says?&rdquo; while with regard to an argument the more likely question is &ldquo;Does this argument make sense?&rdquo;; to be discussed in detail separately.</p>
+      <p id="fn2"><a href="#ref2" class="footnote-num">2</a> I have since learned that Philip Johnson-Laird&rsquo;s mental models theory (<em>Mental Models</em>, 1983) and Peter Wason&rsquo;s selection task (&ldquo;Reasoning,&rdquo; in <em>New Horizons in Psychology</em>, 1966) give some insight into this problem.</p>
+    </div>
+  </div>
+</body>
+</html>
